@@ -83,12 +83,14 @@
   - Windows System에서 제공하는 kernel 수준의 library
 - Java threads
   - JVM이 실행되고 있는 OS와 hardware에 기반되어 구현.
----
+
 # 자바 스레드 모델
 ## Green Thread vs Native Thread
 ![](https://img1.daumcdn.net/thumb/R1280x0/?scode=mtistory2&fname=https%3A%2F%2Fblog.kakaocdn.net%2Fdn%2FBanD4%2FbtrSKvug5fT%2F8XUA03bCnXGXmG3LRqMzV0%2Fimg.png)
-### 초기에는 Green Thread 사용 -> Native Thread로 스레드 모델을 변경
----
+### JAVA 초기에는 Green Thread 사용했으나 Native Thread로 스레드 모델을 변경
+
+## 버전별 차이
+
 ## 스레드
   - 스레드(Thread) : 프로세스 안에서 실질적으로 작업을 실행하는 단위
   - 자바에서는 JVM(Java Virtual Machine)에 의해 관리 
@@ -183,57 +185,12 @@ class MyThread implements Runnable {		// 1.Runnable 인터페이스를 구현하
 - 매번 쓰레드 생성과 종료하는 오버헤드가 발생
 - 쓰레드들의 관리가 어려움
 
----
 
-# ConCurrent 패키지
-- 병행 프로그래밍에서 유용하게 사용하는 패키지
-  
-## java.util.concurrent
-- Java 5에서 추가된 패키지
-- 동기화가 필요한 상황에서 사용할 수 있는 다양한 유틸리티 클래스 제공
-  - **Locks** : 상호 배제를 사용할 수 있는 클래스 제공
-  - **Atomic** : 동기화가 되어 있는 변수 제공
-  - **Executors** : 쓰레드 풀 생성, 쓰레드 생명 주기 관리, Task 등록과 실행 등을 간편하게 처리
-  - **Queue** : thread-safe한 FIFO queue 제공
-  - **Synchronizers** : 특수한 목적의 동기화를 처리하는 5개의 클래스(**Semaphore, CountDownLatch, CyclicBarrier, Phaser, Exchanger**)제공
 
-## java.util.concurrent.locks
-- locks 패키지엔 상호 배제를 위한 Lock API가 정의되어 있음.
-- java의 synchronized 블록을 사용했을 때와 동일한 메커니즘으로 동작
-- 내부적으로 synchronized를 사용해 구현
-- 이를 더욱 유연하고 정교하게 처리하기 위해 사용하는 것이지 대체하는 목적을 가지진 않음.
 
-### Interface
-- ```Lock``` : 공유 자원에 한번에 한 쓰레드만 read, write를 수행
-- ```ReadWriteLock``` : Lock에서 한단계 발전된 매커니즘을 제공하는 인터페이스, 공유 자원에 여러 개의 쓰레드가 read 가능, write는 한 쓰레드만 가능
-- ```Condition```: Object 클래스의 monitor method인 wait, notify, notifyAll메서드를 대체
-  - wait -> await
-  - notify -> signal
-  - notifyAll -> signalAll
 
-### Interface의 구현체
-- ReentrantLock : Lock의 구현체. 임계영역의 시작 지점과 종료 지점을 직접 명시
-- ReentrantReadWriteLock: ReadWriteLock의 구현체
-
-### 주요 메서드
-- ```lock()```: Lock 인스턴스에 잠금을 걸어둠. unlock()을 호출할 때까지 실행이 비활성화
-- ```lockInterruptibly()``` : 현재 쓰레드가 interrupted 상태가 아닐 때 Lock 인스턴스에 잠금. interrupted 상태라면 InterruptedException 발생
-- ```tryLock()``` : 즉시 Lock 인스턴스에 잠금을 시도하고 성공 여부를 boolean 타입으로 반환
-- ```unlock()``` : Lock 인스턴스의 잠금을 해제
-- ```newCondition()```: 현재 Lock 인스턴스와 연결된 Condition 객체를 반환
-
-### synchronized vs Lock
-- **fairness(공정성)**
-  - 모든 쓰레드가 자신의 작업을 수행할 기회를 공평하게 갖는 것
-  - synchronized : 공정성 미지원, Lock : 공정성 지원
-- synchronized :  블록 구조 -> 하나의 메서드 안에서 임계 영역의 시작과 끝이 있어야 함(코드가 간결)
-- Lock : lock(), unlock()으로 시작과 끝을 명시 -> 여러 메서드에 나눠서 작성 가능(다양한 기능 지원)
----
 # Ref
 - [스레드 모델, 사용](https://velog.io/@ckstn0777/OS-%EC%8A%A4%EB%A0%88%EB%93%9C-%EB%AA%A8%EB%8D%B8-%EC%82%AC%EC%9A%A9)
 - [JVM 알아보기 - (6) Thread, Java Thread Model](https://e-una.tistory.com/70)
 - [[Java] 자바 - Thread란? 스레드 개념 및 사용방법](https://kadosholy.tistory.com/121)
 - [[Java] Thread와 Runnable에 대한 이해 및 사용법](https://mangkyu.tistory.com/258)
-- [Java의 concurrent 패키지 알아보기 (1) Lock을 사용한 동기화](https://zion830.tistory.com/57)
-- [Java의 concurrent 패키지 알아보기 (2) Atomic Type 사용하기](https://zion830.tistory.com/58)
-- [[Java] Concurrent 패키지 정리](https://ddd4117.github.io/2021/05/java-concurrent-%ED%8C%A8%ED%82%A4%EC%A7%80-%EC%A0%95%EB%A6%AC/)
