@@ -1,1 +1,1 @@
-# [쓰레드](https://github.com/ShinHeeEul/be-was.wiki.git)
+# [쓰레드](https://github.com/ShinHeeEul/be-was/wiki/%EC%8A%A4%EB%A0%88%EB%93%9C(Thread))
