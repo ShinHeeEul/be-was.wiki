@@ -114,9 +114,8 @@
   - 가상 스레드가 JVM 내부에서 알아서 스케쥴링 해주기 때문에 가상 스레드 풀을 사용하지 않음.
   - 디버깅 용이
   - 2023년 9월 릴리즈 예정인, Java 21에서 추가될 예정
-<br> **❗구체적인 내용은 하단의 링크 참조** <br>
-![](https://findstar.pe.kr/images/posts/java/virtual-thread/virtual-thread-mount-and-unmount.png)
 
+![](https://findstar.pe.kr/images/posts/java/virtual-thread/virtual-thread-mount-and-unmount.png)
 <img width="718" alt="스크린샷 2023-07-10 오후 5 19 57" src="https://github.com/ShinHeeEul/be-was/assets/83682424/c61b3b9d-a1e7-43c0-95d1-756f6cd25594">
 
 - 멀티 스레드 프로그래밍을 단순화하는 Structured Concurrency API(인큐베이터 단계)
