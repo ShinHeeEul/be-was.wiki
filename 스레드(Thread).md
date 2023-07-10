@@ -1,4 +1,4 @@
-# OS 스레드 모델
+# 스레드 모델
 
 ## 스레드
 ![](https://velog.velcdn.com/images%2Fckstn0777%2Fpost%2F90ff14b1-01b1-48b4-832a-038732263dfa%2Fimage.png)
@@ -85,12 +85,48 @@
   - JVM이 실행되고 있는 OS와 hardware에 기반되어 구현.
 
 # 자바 스레드 모델
-## Green Thread vs Native Thread
-![](https://img1.daumcdn.net/thumb/R1280x0/?scode=mtistory2&fname=https%3A%2F%2Fblog.kakaocdn.net%2Fdn%2FBanD4%2FbtrSKvug5fT%2F8XUA03bCnXGXmG3LRqMzV0%2Fimg.png)
-### JAVA 초기에는 Green Thread 사용했으나 Native Thread로 스레드 모델을 변경
-
 ## 버전별 차이
+### JDK 1.0 (1996년 1월)
+- Thread, Runnable 클래스 등장 -> Green Thread, 이후 버전에선 Native Thread
+- Green Thread vs Native Thread
+![](https://img1.daumcdn.net/thumb/R1280x0/?scode=mtistory2&fname=https%3A%2F%2Fblog.kakaocdn.net%2Fdn%2FBanD4%2FbtrSKvug5fT%2F8XUA03bCnXGXmG3LRqMzV0%2Fimg.png)
 
+### J2SE 5(2004년 9월)
+- Concurrency API(Concurrent package)
+  - API를 사용하여 병렬 프로그래밍 혹은 멀티 스레드를 손쉽게 구현
+
+### Java SE 7(2011년 7월)
+- 새로운 Concurrency API 추가
+
+### Java SE 10(2018년 3월)
+-  병렬 처리 가비지 컬렉션
+-  개별 쓰레드로 분리된 Stop-The-World
+  - 가비지 컬렉터를 실행하기 위해 JVM이 애플리케이션을 멈추는 것.
+  - 가비지 컬렉션 스레드이외의 모든 스레드 정지
+  - 가비지 컬렉션 완료 후 애플리케이션 실행
+
+### Java SE 19(2022년 9월)
+- 가상 스레드 (프리뷰)
+  - 기존의 전통적인 Java 스레드(OS 기반의 플랫폼 스레드)에 더해 새롭게 추가되는 경량 스레드
+  - OS 스레드를 이용하지 않고, JVM 자체적으로 내부 스케쥴링을 통해 사용할 수 있는 경량 스레드 제공
+  - 하나의 Java 프로세스가 수십만~수백만 개의 스레드를 동시 실행
+  - Non-blocking 방식의 Reactive Programming과 기존 스레드 방식의 이점을 동시에 취할 수 있음.
+  - 가상 스레드가 JVM 내부에서 알아서 스케쥴링 해주기 때문에 가상 스레드 풀을 사용하지 않음.
+  - 디버깅 용이
+  - 2023년 9월 릴리즈 예정인, Java 21에서 추가될 예정
+<br> **❗구체적인 내용은 하단의 링크 참조** <br>
+![](https://findstar.pe.kr/images/posts/java/virtual-thread/virtual-thread-mount-and-unmount.png)
+
+<img width="718" alt="스크린샷 2023-07-10 오후 5 19 57" src="https://github.com/ShinHeeEul/be-was/assets/83682424/c61b3b9d-a1e7-43c0-95d1-756f6cd25594">
+
+- 멀티 스레드 프로그래밍을 단순화하는 Structured Concurrency API(인큐베이터 단계)
+  - 다중 스레드 코드의 유지 보수성, 신뢰성 및 관찰성을 향상시키기 위해 등장
+  - ```StructuredTaskScope```클래스를 사용하여 스레드 범위를 만들고 포크
+  - ```join()```메서드를 사용하여 작업의 결과가 전달될 때까지 모든 작업 블록 가능
+
+### Java SE 20 (2023년 3월)
+- 가상 스레드 (두번째 프리뷰)
+- structured Concurrency(두번째 인큐베이터 단계)
 ## 스레드
   - 스레드(Thread) : 프로세스 안에서 실질적으로 작업을 실행하는 단위
   - 자바에서는 JVM(Java Virtual Machine)에 의해 관리 
@@ -185,12 +221,10 @@ class MyThread implements Runnable {		// 1.Runnable 인터페이스를 구현하
 - 매번 쓰레드 생성과 종료하는 오버헤드가 발생
 - 쓰레드들의 관리가 어려움
 
-
-
-
-
 # Ref
 - [스레드 모델, 사용](https://velog.io/@ckstn0777/OS-%EC%8A%A4%EB%A0%88%EB%93%9C-%EB%AA%A8%EB%8D%B8-%EC%82%AC%EC%9A%A9)
 - [JVM 알아보기 - (6) Thread, Java Thread Model](https://e-una.tistory.com/70)
 - [[Java] 자바 - Thread란? 스레드 개념 및 사용방법](https://kadosholy.tistory.com/121)
 - [[Java] Thread와 Runnable에 대한 이해 및 사용법](https://mangkyu.tistory.com/258)
+- [Vitrual Thread란 무엇일까? (1)](https://findstar.pe.kr/2023/04/17/java-virtual-threads-1/)
+- [Structured Concurrency in Java 19](https://www.baeldung.com/java-structured-concurrency)
