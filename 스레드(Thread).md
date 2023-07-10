@@ -131,6 +131,20 @@
   - run() 메소드를 오버라이드하여 스레드 코드 작성
   - 스레드 객체 생성하기
   - start() 메소드로 스레드 시작
+```
+public class HelloWorld {
+	public static void main(String[] args) {
+		MyThread mt1 = new MyThread();		// 3.스레드 객체 생성
+		mt1.start();				// 4.스레드 실행
+	}
+}
+
+class MyThread extends Thread {			// 1.Thread 클래스 상속한 클래스 정의
+	public void run() {				// 2.run()메소드 오버라이드 및 스레드 코드 작성
+		System.out.println(this.getName());
+	}
+}
+```
 
 #### Runnable 인터페이스 구현 방식
   - Runnable 인터페이스를 구현하는 클래스 정의
@@ -139,10 +153,37 @@
   - Thread 객체 생성
   - start() 메소드로 스레드 시작
 
-### 스레드 사용예제
-#### 스레드 클래스 정의
-#### 스레드 객체 생성 및 실행
 
+```
+public class HelloWorld {
+	public static void main(String[] args) {
+		Runnable r1 = new MyThread();		// 3.Runnable 객체 생성
+		Thread t1 = new Thread(r1);		// 4.Thread 객체 생성
+		t1.start();				// 5.스레드 실행
+	}
+}
+
+class MyThread implements Runnable {		// 1.Runnable 인터페이스를 구현하는 클래스 정의
+	public void run() {				// 2.run()메소드 오버라이드 및 스레드 코드 작성
+		System.out.println(Thread.currentThread().getName());
+	}
+}
+```
+
+#### Thread와 Runnable 비교
+<img width="935" alt="스크린샷 2023-07-10 오후 3 57 16" src="https://github.com/ShinHeeEul/be-was/assets/83682424/da067385-867f-4905-923b-1b2002764652"><br>
+- Runnable은 익명 객체 및 람다로 사용할 수 있음.
+- Thread는 별도의 클래스를 만들어야 함. 
+- Thread 클래스를 상속받으면 다른 클래스를 상속받을 수 없음.
+-주로 Runnable을 많이 사용
+
+#### Thread와 Runnable의 단점 및 한계
+- 지나치게 저 수준의 API(쓰레드 생성)에 의존함
+- 값의 반환이 불가능
+- 매번 쓰레드 생성과 종료하는 오버헤드가 발생
+- 쓰레드들의 관리가 어려움
+
+---
 
 # ConCurrent 패키지
 
@@ -152,3 +193,4 @@
 - [스레드 모델, 사용](https://velog.io/@ckstn0777/OS-%EC%8A%A4%EB%A0%88%EB%93%9C-%EB%AA%A8%EB%8D%B8-%EC%82%AC%EC%9A%A9)
 - [JVM 알아보기 - (6) Thread, Java Thread Model](https://e-una.tistory.com/70)
 - [[Java] 자바 - Thread란? 스레드 개념 및 사용방법](https://kadosholy.tistory.com/121)
+- [[Java] Thread와 Runnable에 대한 이해 및 사용법](https://mangkyu.tistory.com/258)
