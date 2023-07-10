@@ -91,21 +91,21 @@
 - Green Thread vs Native Thread
 ![](https://img1.daumcdn.net/thumb/R1280x0/?scode=mtistory2&fname=https%3A%2F%2Fblog.kakaocdn.net%2Fdn%2FBanD4%2FbtrSKvug5fT%2F8XUA03bCnXGXmG3LRqMzV0%2Fimg.png)
 
-### J2SE 5(2004년 9월)
+### J2SE 5 (2004년 9월)
 - Concurrency API(Concurrent package)
   - API를 사용하여 병렬 프로그래밍 혹은 멀티 스레드를 손쉽게 구현
 
-### Java SE 7(2011년 7월)
+### Java SE 7 (2011년 7월)
 - 새로운 Concurrency API 추가
 
-### Java SE 10(2018년 3월)
+### Java SE 10 (2018년 3월)
 -  병렬 처리 가비지 컬렉션
 -  개별 쓰레드로 분리된 Stop-The-World
   - 가비지 컬렉터를 실행하기 위해 JVM이 애플리케이션을 멈추는 것.
   - 가비지 컬렉션 스레드이외의 모든 스레드 정지
   - 가비지 컬렉션 완료 후 애플리케이션 실행
 
-### Java SE 19(2022년 9월)
+### Java SE 19 (2022년 9월)
 - 가상 스레드 (프리뷰)
   - 기존의 전통적인 Java 스레드(OS 기반의 플랫폼 스레드)에 더해 새롭게 추가되는 경량 스레드
   - OS 스레드를 이용하지 않고, JVM 자체적으로 내부 스케쥴링을 통해 사용할 수 있는 경량 스레드 제공
