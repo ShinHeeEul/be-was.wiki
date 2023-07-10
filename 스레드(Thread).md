@@ -85,6 +85,64 @@
   - JVM이 실행되고 있는 OS와 hardware에 기반되어 구현.
 ---
 # 자바 스레드 모델
+## Green Thread vs Native Thread
+![](https://img1.daumcdn.net/thumb/R1280x0/?scode=mtistory2&fname=https%3A%2F%2Fblog.kakaocdn.net%2Fdn%2FBanD4%2FbtrSKvug5fT%2F8XUA03bCnXGXmG3LRqMzV0%2Fimg.png)
+### 초기에는 Green Thread 사용 -> Native Thread로 스레드 모델을 변경
+---
+## 스레드
+  - 스레드(Thread) : 프로세스 안에서 실질적으로 작업을 실행하는 단위
+  - 자바에서는 JVM(Java Virtual Machine)에 의해 관리 
+  - 프로세스에는 적어도 한 개 이상의 스레드가 존재
+  - Main 스레드 하나로 시작하여 스레드를 추가 생성하게 되면 멀티 스레드 환경이 됨.
+  - 이라한 스레드들은 프로세스의 리소스를 공유하기 때문에 효율적, but 잠재적인 문제점에 노출될 수도 있음.
+
+### 스레드의 생성자와 메소드
+1. 생성자
+  - ```Thread()``` : 새로운 스레드 객체 할당
+  - ```Thread(String name)``` : 새로운 스레드 객체가 할당되며, 스레드 이름은 name으로 설정됨
+  - ```Thread(Runnable target)``` :  Runnable target이 구현된 스레드 객체 할당
+  - ```Thread(Runnable target, String name)``` : Runnable target이 구현된 스레드 객체가 할당되면 스레드 이름은 name으로 설정
+
+2. 메소드
+  - ```void run()``` : 스레드의 실행코드가 작성되는 메소드로 사용자는 run() 메소드를 오버라이드하여 사용
+  - ```void start()``` : 스레드가 시작되도록 요청하는 메소드로 JVM은 해당 스레드의 run() 메소드를 호출
+  - ```void interrupt()``` : 스레드를 중지
+  - ```void join()``` : 이 스레드가 끝날 때까지 기다림
+  - ```void join(long millis)``` : 최대 millis 시간동안 이 스레드가 끝날 때까지 기다림.
+  - ```static void sleep(long millis)``` : millis 시간동안 현재 스레드를 일시중지 시킴.
+  - ```static Thread currentThread()``` : 현재 실행중인 스레드 객체의 참조값을 반환.
+  - ```long getId()``` : 스레드의 Id를 반환
+  - ```String getName()``` : 스레드의 이름을 반환
+  - ```int getPriority()``` : 스레드의 우선순위 값을 반환.(우선순위 범위 : 1~10)
+  - ```Thread.State getState()``` : 스레드의 state 값을 반환
+  - ```ThreadGroup getThreadGroup()``` : 스레드가 속한 스레드 그룹을 반환
+  - ```static boolean interrupted()``` : 현재 스레드의 interrupted 여부를 반환
+  - ```boolean isInterrupted()``` : 이 스레드의 interrupted 여부를 반환
+  - ```boolean isAlive()``` : 이 스레드가 살아있는지 여부를 반환
+  - ```boolean isDaemon()``` : 이 스레드가 데몬 스레드인지 여부를 반환
+  - ```void setDaemon(boolean on)``` : 이 스레드를 데몬 스레드로 변경
+  - ```void setName(String name)``` : 이 스레드의 이름을 name으로 변경
+  - ```void setPriority(int newPriority)``` : 이 스레드의 우선순위를 newPriority로 변경
+  - ```String toString()``` : 이 스레드의 이름, 우선순위, 스레드 그룹등의 정보를 담은 문자열을 반환.
+
+### 스레드 생성방법
+1. Thread 클래스 상속 방식
+  - Thread 클래스를 상속한 클래스 정의
+  - run() 메소드를 오버라이드하여 스레드 코드 작성
+  - 스레드 객체 생성하기
+  - start() 메소드로 스레드 시작
+
+2. Runnable 인터페이스 구현 방식
+  - Runnable 인터페이스를 구현하는 클래스 정의
+  - run() 메소드를 오버라이드하여 스레드 코드 작성
+  - Runnable 객체 생성
+  - Thread 객체 생성
+  - start() 메소드로 스레드 시작
+
+### 스레드 사용예제
+1. 스레드 클래스 정의
+2. 스레드 객체 생성 및 실행
+
 
 # ConCurrent 패키지
 
@@ -92,3 +150,5 @@
 ---
 # Ref
 - [스레드 모델, 사용](https://velog.io/@ckstn0777/OS-%EC%8A%A4%EB%A0%88%EB%93%9C-%EB%AA%A8%EB%8D%B8-%EC%82%AC%EC%9A%A9)
+- [JVM 알아보기 - (6) Thread, Java Thread Model](https://e-una.tistory.com/70)
+- [[Java] 자바 - Thread란? 스레드 개념 및 사용방법](https://kadosholy.tistory.com/121)
