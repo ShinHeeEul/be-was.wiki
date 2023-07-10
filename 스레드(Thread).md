@@ -2,7 +2,7 @@
 
 ## 스레드
 ![](https://velog.velcdn.com/images%2Fckstn0777%2Fpost%2F90ff14b1-01b1-48b4-832a-038732263dfa%2Fimage.png)
-### user thread(사용자 스레드)
+### User Thread(사용자 스레드)
 #### 특징
 - 커널 영역의 상위에서 지원
 - 사용자 레벨의 라이브러리를 통해 구현
@@ -13,7 +13,7 @@
 - 하나의 스레드가 시스템 호출 등으로 중단되면 나머지 모든 스레드 역시 중단됨
   - 원인 : 커널이 프로세스 내부의 스레드를 인식하지 못하며, 해당 프로세스를 대기 상태로 전환하기 떄문
 
-### kernel thread(커널 스레드)
+### Kernel Thread(커널 스레드)
 #### 특징
 - 운영체제가 지원하는 스레드 기능으로 구현
 - 커널이 스레드의 생성 및 스케쥴링 관리
@@ -22,7 +22,7 @@
 - 다중처리기 환경에서 여러 개의 스레드를 각각 다른 처리기에 할당할 수 있음
 #### 단점
 - 사용자 스레드에 비해 생성 및 관리하는 것이 느림
-
+---
 ### 멀티 스레드 모델
 #### 다대일 모델(Many-to-One)
 ![](https://velog.velcdn.com/images%2Fckstn0777%2Fpost%2Fb31eb92b-09ee-4bdc-ac4a-d7c2a071e1c3%2Fimage.png)
@@ -60,27 +60,30 @@
 - 커널 스레드는 생성된 사용자 스레드와 같은 수 또는 그 이하로 생성되어 스케쥴링
 ###### 장점
 - 다음 단점들 보완
- - 다-대-일 방식 : 스레드가 시스템 호출시, 다른 스레드가 중단되는 현상
- - 일-대-일 방식 : 사용할 스레드의 수에 대해 고민하지 않아도 됨
+  - 다-대-일 방식 : 스레드가 시스템 호출시, 다른 스레드가 중단되는 현상
+  - 일-대-일 방식 : 사용할 스레드의 수에 대해 고민하지 않아도 됨
 - 커널이 자동으로 사용자 스레드와 커널 스레드의 매핑을 적절하게 조절
-
+---
 ### Thread Library
 #### 특징
 - 프로그래머에게 thread를 생성하고 관리하도록 API 제공
 #### 구현 방법
 - kernel의 지원없이 완전히 user space에서만 library를 제공하는 것.
- - **❗주의** 이 경우, 라이브러리 함수를 호출하는 것 : 사용자 공간의 지역함수를 호출하는 것!
+ <br>**주의❗** <br>
+  이 경우, 라이브러리 함수를 호출하는 것 : 사용자 공간의 지역함수를 호출하는 것!
 - 운영체제에 의해 kernel space에서 구현.
- - **❗주의** 이 경우, 라이브러리 함수를 호출하는 것 : kernel system call을 호출하는 것!
+ <br>**주의❗** <br>
+  이 경우, 라이브러리 함수를 호출하는 것 : kernel system call을 호출하는 것!
 #### thread library 예시
 - POSIX Pthreads
- - POSIX 표준 thread의 확장판
- - kernel 수준의 library
- - UNIX와 Linux System에서 Pthreads로 구현
+  - POSIX 표준 thread의 확장판
+  - kernel 수준의 library
+  - UNIX와 Linux System에서 Pthreads로 구현
 - Win32 Threads
- - Windows System에서 제공하는 kernel 수준의 library
+  - Windows System에서 제공하는 kernel 수준의 library
 - Java threads
- - JVM이 실행되고 있는 OS와 hardware에 기반되어 구현.
+  - JVM이 실행되고 있는 OS와 hardware에 기반되어 구현.
+---
 # 자바 스레드 모델
 
 # ConCurrent 패키지
