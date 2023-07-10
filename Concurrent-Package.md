@@ -42,6 +42,23 @@
 - synchronized :  블록 구조 -> 하나의 메서드 안에서 임계 영역의 시작과 끝이 있어야 함(코드가 간결)
 - Lock : lock(), unlock()으로 시작과 끝을 명시 -> 여러 메서드에 나눠서 작성 가능(다양한 기능 지원)
 
+## Atomic Type
+- 멀티 쓰레드 환경에서 최신 데이터임이 보장되는 변수(CAS 알고리즘 : 현재 값과 실제 메모리 값이 일치할 때만 업데이트)
+- ```Atomic``` : 예약어인 ```volatile```, ```synchronization```와 달리 java.util.concurrent.atomic 패키지의 클래스
+- 단일 변수에 대해서 Atomic Operations 지원
+- 주요 Class
+  - ```AtomicBoolean```
+  - ```AtomicInteger```
+  - ```AtomicLong```
+  - ```AtomicIntegerArray```
+  - ```AtomicDoubleArray```
+- 주요 Method
+  - ```get()``` : 현재 값 반환
+  - ```set(newValue)``` : newValue로 값을 업데이트
+  - ```getAndSet(newValue)``` : 원자적으로 값을 업데이트하고 원래의 값을 반환
+  - ```compareAndSet(expect, update)``` : 현재 값이 예상하는 값(=expect)과 동일 시 update 후, true 반환
+  - ```addAndGet(delta)```, ```getAndAdd(delta)```, ```getAndDecrement()``` 등의 메서드 추가 제공
+
 # Ref
 - [Java의 concurrent 패키지 알아보기 (1) Lock을 사용한 동기화](https://zion830.tistory.com/57)
 - [Java의 concurrent 패키지 알아보기 (2) Atomic Type 사용하기](https://zion830.tistory.com/58)
