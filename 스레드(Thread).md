@@ -1,1 +1,1 @@
-Welcome to the be-was wiki!
+# 이게 뭘까 어디에 나오는거지?
