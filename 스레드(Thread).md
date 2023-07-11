@@ -97,6 +97,11 @@
 
 ### Java SE 7 (2011년 7월)
 - 새로운 Concurrency API 추가
+- [Work Stealing Thread Pool](https://blog.naver.com/jjoommnn/220240780407) 추가
+  - Thread Pool마다 각자의 Work Queue를 갖는데 자신의 Queue를 다 수행하면, 다른 Thread Pool의 Work를 나눠 갖어 처리
+
+### Java SE 8 (2014 3월)
+- [Work Stealing Thread Pool](https://blog.naver.com/jjoommnn/220240780407) 개선
 
 ### Java SE 10 (2018년 3월)
 -  병렬 처리 가비지 컬렉션
@@ -106,7 +111,7 @@
   - 가비지 컬렉션 완료 후 애플리케이션 실행
 
 ### Java SE 19 (2022년 9월)
-- 가상 스레드 (프리뷰)
+- [가상 스레드](https://findstar.pe.kr/2023/04/17/java-virtual-threads-1/) (프리뷰)
   - 기존의 전통적인 Java 스레드(OS 기반의 플랫폼 스레드)에 더해 새롭게 추가되는 경량 스레드
   - OS 스레드를 이용하지 않고, JVM 자체적으로 내부 스케쥴링을 통해 사용할 수 있는 경량 스레드 제공
   - 하나의 Java 프로세스가 수십만~수백만 개의 스레드를 동시 실행
@@ -227,3 +232,4 @@ class MyThread implements Runnable {		// 1.Runnable 인터페이스를 구현하
 - [[Java] Thread와 Runnable에 대한 이해 및 사용법](https://mangkyu.tistory.com/258)
 - [Vitrual Thread란 무엇일까? (1)](https://findstar.pe.kr/2023/04/17/java-virtual-threads-1/)
 - [Structured Concurrency in Java 19](https://www.baeldung.com/java-structured-concurrency)
+- [ForkJoinPool에 사용된 Work Stealing Queue(1)](https://blog.naver.com/jjoommnn/220240780407)
