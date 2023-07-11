@@ -59,7 +59,51 @@
   - ```compareAndSet(expect, update)``` : 현재 값이 예상하는 값(=expect)과 동일 시 update 후, true 반환
   - ```addAndGet(delta)```, ```getAndAdd(delta)```, ```getAndDecrement()``` 등의 메서드 추가 제공
 
+## Executor
+- 쓰레드 풀, 큐 등 다양한 대용량 처리 기능을 제공
+- Executor 구현체를 통해 제공
+<img width="667" alt="스크린샷 2023-07-11 오전 10 14 07" src="https://github.com/ShinHeeEul/be-was/assets/83682424/a15f63b2-e36d-46e1-867d-7f44620839a3">
+
+### Executor 인터페이스
+- 제공된 작업(Runnable 구현체)을 실행하는 객체가 구현해야 할 인터페이스. 
+- 작업을 제공하는 코드와 작업을 실행하는 메커니즘의 사이의 커플링을 제거해줌.
+```java
+public interface Executor {
+    void execute(Runnable command);
+}
+```
+- ExecutorService newFixedThreadPool(int nThreads)
+  - 최대 지정한 개수 만큼 쓰레드를 가질 수 있는 쓰레드 풀을 생성
+  - 실제 생성되는 객체 : ThreadPoolExecutor
+
+- ScheduledExecutorService newScheduledThreadPool(int corePoolSize)
+  - 지정한 개수만큼 쓰레드가 유지되는 스케쥴 가능한 쓰레드 풀을 생성
+  - 실제 생성되는 객체 : ScheduledThreadPoolExecutor
+
+- ExecutorService newSingleThreadExecutor()
+  - 하나의 쓰레드만 사용하는 ExecutorService 생성
+
+- ScheduledExecturoService newSingleThreadScheduledExecutor()
+  - 하나의 쓰레드만 사용하는 ScheduledExecutorService 생성
+
+- ExecutorService newCachedThreadPool()
+  - 필요할 때마다 쓰레드를 생성하는 쓰레드 풀을 생성
+  - 이미 생성된 쓰레드의 경우 재사용
+  - 실제 생성되는 객체 : ThreadPoolExecutor
+
+### ExecutorService 인터페이스
+- Executor의 라이프 사이클을 관리할 수 있는 기능을 정의
+- Runnable, Callable을 작업으로 사용할 수 있는 메소드 제공
+
+### ScheduledExecutorService
+- 지정한 스케쥴에 따라 작업을 수행할 수 있음
+
+### Callable 사용가능
+- return이 불가능한 Runnable의 단점을 보완하기 위해 나온 인터페이스
+- Execution에서 사용 가능
+
 # Ref
 - [Java의 concurrent 패키지 알아보기 (1) Lock을 사용한 동기화](https://zion830.tistory.com/57)
 - [Java의 concurrent 패키지 알아보기 (2) Atomic Type 사용하기](https://zion830.tistory.com/58)
 - [[Java] Concurrent 패키지 정리](https://ddd4117.github.io/2021/05/java-concurrent-%ED%8C%A8%ED%82%A4%EC%A7%80-%EC%A0%95%EB%A6%AC/)
+- [Java Concurrency: Executor와 Callable/Future](https://javacan.tistory.com/entry/134)
